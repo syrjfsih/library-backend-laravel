@@ -11,14 +11,17 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         // user belum login
-        if (!$request->user()) {
+        $user = $request->user();
+
+        if (!$user) {
+            // JSON 401, aman
             return response()->json([
                 'message' => 'Unauthorized'
             ], 401);
         }
 
         // user login tapi bukan admin
-        if ($request->user()->role !== 'admin') {
+        if (!isset($user->role) || $user->role !== 'admin') {
             return response()->json([
                 'message' => 'Forbidden. Admin only.'
             ], 403);
