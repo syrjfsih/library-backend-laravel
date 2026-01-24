@@ -17,5 +17,6 @@ class Book extends Model
         'penerbit',
         'tahun_terbit',
         'stok',
+        'cover',
     ];
 }
