@@ -10,9 +10,6 @@ use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
-    /**
-     * Display a listing of books
-     */
     public function index(): JsonResponse
     {
         $books = Book::orderBy('created_at', 'desc')->get();
@@ -23,9 +20,6 @@ class BookController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created book
-     */
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -37,7 +31,6 @@ class BookController extends Controller
             'cover'        => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        // Upload cover jika ada
         if ($request->hasFile('cover')) {
             $validated['cover'] = $request->file('cover')
                 ->store('books', 'public');
@@ -52,9 +45,6 @@ class BookController extends Controller
         ], 201);
     }
 
-    /**
-     * Display the specified book
-     */
     public function show($id): JsonResponse
     {
         $book = Book::find($id);
@@ -72,9 +62,6 @@ class BookController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified book
-     */
     public function update(Request $request, $id): JsonResponse
     {
         $book = Book::find($id);
@@ -95,10 +82,7 @@ class BookController extends Controller
             'cover'        => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        // Jika upload cover baru
         if ($request->hasFile('cover')) {
-
-            // Hapus cover lama
             if ($book->cover && Storage::disk('public')->exists($book->cover)) {
                 Storage::disk('public')->delete($book->cover);
             }
@@ -116,9 +100,6 @@ class BookController extends Controller
         ]);
     }
 
-    /**
-     * Remove the specified book
-     */
     public function destroy($id): JsonResponse
     {
         $book = Book::find($id);
@@ -130,7 +111,6 @@ class BookController extends Controller
             ], 404);
         }
 
-        // Hapus cover dari storage
         if ($book->cover && Storage::disk('public')->exists($book->cover)) {
             Storage::disk('public')->delete($book->cover);
         }
