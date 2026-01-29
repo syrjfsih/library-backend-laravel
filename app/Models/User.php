@@ -22,4 +22,10 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    public function borrowings()
+    {
+        return $this->hasMany(Borrowing::class);
+    }
+
 }
